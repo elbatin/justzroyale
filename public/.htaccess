@@ -1,0 +1,54 @@
+# ============================================
+# GÜVENLİK KURALLARI - Kaynak kodu koruma
+# ============================================
+
+# .git klasörünü tamamen engelle
+RedirectMatch 404 /\.git
+<DirectoryMatch "^/.*/\.git/">
+    Order deny,allow
+    Deny from all
+</DirectoryMatch>
+
+# Hassas dosyalara erişimi engelle
+<FilesMatch "\.(env|log|sh|bak|sql|config|json|lock|yaml|yml|md|txt|ts|tsx|jsx|map)$">
+    Order deny,allow
+    Deny from all
+</FilesMatch>
+
+# Source map dosyalarını engelle (.map)
+<FilesMatch "\.map$">
+    Order deny,allow
+    Deny from all
+</FilesMatch>
+
+# node_modules ve src klasörünü engelle
+RedirectMatch 404 /node_modules
+RedirectMatch 404 /src
+RedirectMatch 404 /convex
+
+# Dizin listelemeyi kapat (klasör içeriği görünmesin)
+Options -Indexes
+
+# Güvenlik başlıkları
+<IfModule mod_headers.c>
+    # Clickjacking koruması
+    Header always set X-Frame-Options "SAMEORIGIN"
+    # XSS koruması
+    Header always set X-XSS-Protection "1; mode=block"
+    # MIME type sniffing koruması
+    Header always set X-Content-Type-Options "nosniff"
+    # Referrer bilgisini kısıtla
+    Header always set Referrer-Policy "strict-origin-when-cross-origin"
+    # DevTools üzerinden kaynak tespitini zorlaştır
+    Header always set X-Permitted-Cross-Domain-Policies "none"
+    # HSTS - sadece HTTPS zorunlu kıl
+    Header always set Strict-Transport-Security "max-age=31536000; includeSubDomains"
+    # Content Security Policy
+    Header always set Content-Security-Policy "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' https:;"
+    # Server bilgisini gizle
+    Header always unset X-Powered-By
+    Header always unset Server
+</IfModule>
+
+# PHP bilgisini gizle
+ServerSignature Off

@@ -1,0 +1,60 @@
+# ─── Bağımlılıklar ────────────────────────────────────────────────────────────
+node_modules/
+
+# ─── Build çıktısı ────────────────────────────────────────────────────────────
+dist/
+dist-ssr/
+
+# ─── Ortam değişkenleri (KESİNLİKLE repo'ya girmesin) ─────────────────────────
+.env
+.env.local
+.env.development
+.env.development.local
+.env.*.local
+.env.production
+.env.production.local
+.env.staging
+.env.staging.local
+
+# ─── Convex yerel durum ───────────────────────────────────────────────────────
+.convex/
+
+# ─── Log dosyaları ────────────────────────────────────────────────────────────
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+# ─── Source map (kaynak kodu ifşa eder) ───────────────────────────────────────
+*.map
+
+# ─── Editör / IDE ─────────────────────────────────────────────────────────────
+.vscode/*
+!.vscode/extensions.json
+.idea/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# ─── OS dosyaları ─────────────────────────────────────────────────────────────
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ─── Test / cache ─────────────────────────────────────────────────────────────
+coverage/
+.vitest-cache/
+.cache/
+
+# ─── Claude & Kiro iç dosyaları ───────────────────────────────────────────────
+.claude/
+.kiro/
+
+# ─── Yama dosyaları ───────────────────────────────────────────────────────────
+*.patch
+.vercel
