@@ -26,6 +26,10 @@ const MinesPage = lazy(() => import('./pages/MinesPage'));
 const SportsPage = lazy(() => import('./pages/SportsPage'));
 const TermsPage = lazy(() => import('./pages/TermsPage'));
 const PrivacyPage = lazy(() => import('./pages/PrivacyPage'));
+// Yeni arayüz (Faz 2): eski akışa dokunmayan ayrı "/new" dalı.
+const NewApp = lazy(() =>
+  import('./pages/new/NewApp').then((m) => ({ default: m.NewApp }))
+);
 
 function LoadingScreen() {
   return (
@@ -61,6 +65,7 @@ function App() {
     <Suspense fallback={<LoadingScreen />}>
       <ToastHost />
       <Routes>
+        <Route path="/new/*" element={<NewApp />} />
         <Route path="/" element={
           <RedirectIfAuth>
             <LandingPage
